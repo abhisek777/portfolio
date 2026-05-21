@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kalpana Abhiseka Maddi — AI Engineer & Solution Architect</title>
+<meta name="description" content="Portfolio of Kalpana Abhiseka Maddi — AI Engineer, Solution Architect specializing in LLM agents, multi-modal AI, and enterprise AI systems." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #05060a;
+    --bg-2: #0a0c14;
+    --surface: rgba(255,255,255,0.03);
+    --border: rgba(255,255,255,0.08);
+    --text: #e8eaf2;
+    --muted: #8a8fa3;
+    --neon-cyan: #00f0ff;
+    --neon-purple: #a855f7;
+    --neon-pink: #ff2bd6;
+    --neon-green: #39ff88;
+    --grad: linear-gradient(135deg, #00f0ff 0%, #a855f7 50%, #ff2bd6 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+  /* Custom cursor */
+  .cursor { position: fixed; width: 12px; height: 12px; border-radius: 50%; background: var(--neon-cyan); top:0; left:0; pointer-events:none; z-index:9999; mix-blend-mode: difference; transition: transform 0.15s ease, width 0.2s ease, height 0.2s ease; }
+  .cursor-ring { position: fixed; width: 40px; height: 40px; border: 1px solid rgba(0,240,255,0.4); border-radius: 50%; top:0; left:0; pointer-events:none; z-index:9998; transition: transform 0.3s ease, width 0.2s ease, height 0.2s ease, border-color 0.2s; }
+  .cursor.active { transform: translate(-50%,-50%) scale(2); }
+  .cursor-ring.active { transform: translate(-50%,-50%) scale(1.5); border-color: var(--neon-pink); }
+  @media (max-width: 800px){ .cursor,.cursor-ring{ display:none; } body{ cursor:auto; } }
+
+  /* Background grid + glows */
+  .bg-fx { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events:none; }
+  .bg-grid {
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(0,240,255,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,240,255,0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .glow { position:absolute; border-radius:50%; filter: blur(120px); opacity:0.55; }
+  .glow.g1 { width:520px; height:520px; background: var(--neon-cyan); top:-120px; left:-80px; animation: float1 14s ease-in-out infinite; }
+  .glow.g2 { width:460px; height:460px; background: var(--neon-purple); top:40%; right:-100px; animation: float2 16s ease-in-out infinite; }
+  .glow.g3 { width:380px; height:380px; background: var(--neon-pink); bottom:-100px; left:30%; animation: float3 18s ease-in-out infinite; }
+  @keyframes float1 { 0%,100%{ transform:translate(0,0);} 50%{ transform:translate(60px,80px);} }
+  @keyframes float2 { 0%,100%{ transform:translate(0,0);} 50%{ transform:translate(-80px,40px);} }
+  @keyframes float3 { 0%,100%{ transform:translate(0,0);} 50%{ transform:translate(40px,-60px);} }
+
+  /* Noise overlay */
+  .noise { position: fixed; inset:0; z-index:-1; pointer-events:none; opacity:0.05;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* Nav */
+  nav.top {
+    position: fixed; top: 0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 22px 48px;
+    backdrop-filter: blur(14px);
+    background: linear-gradient(180deg, rgba(5,6,10,0.6), rgba(5,6,10,0));
+    border-bottom: 1px solid transparent;
+    transition: all 0.35s ease;
+  }
+  nav.top.scrolled { background: rgba(5,6,10,0.85); border-bottom:1px solid var(--border); padding: 16px 48px; }
+  nav.top .logo { font-family:'Syne', sans-serif; font-weight:800; font-size:20px; letter-spacing:1px; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  nav.top ul { display:flex; gap:36px; list-style:none; }
+  nav.top a { color: var(--muted); text-decoration:none; font-size:14px; font-weight:500; letter-spacing:0.4px; position:relative; transition:color 0.3s; }
+  nav.top a:hover { color: var(--text); }
+  nav.top a::after { content:''; position:absolute; left:0; bottom:-6px; width:0; height:2px; background: var(--grad); transition: width 0.3s; }
+  nav.top a:hover::after { width:100%; }
+  .nav-cta { padding: 10px 20px; border: 1px solid var(--neon-cyan); border-radius: 30px; color: var(--neon-cyan) !important; font-size:13px !important; transition: all 0.3s; }
+  .nav-cta:hover { background: var(--neon-cyan); color: #000 !important; box-shadow: 0 0 24px rgba(0,240,255,0.5); }
+  @media (max-width: 800px){ nav.top { padding: 16px 20px; } nav.top ul { display:none; } }
+
+  /* Sections */
+  section { max-width: 1280px; margin: 0 auto; padding: 120px 48px; position: relative; }
+  @media (max-width: 800px){ section { padding: 90px 24px; } }
+
+  /* HERO */
+  .hero { min-height: 100vh; display:flex; flex-direction:column; justify-content:center; padding-top: 140px; padding-bottom:60px; }
+  .hero-tag { display:inline-flex; align-items:center; gap:10px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 30px; background: var(--surface); font-family:'JetBrains Mono', monospace; font-size:12px; color: var(--muted); width: fit-content; margin-bottom: 36px; }
+  .hero-tag .dot { width:8px; height:8px; border-radius:50%; background: var(--neon-green); box-shadow: 0 0 12px var(--neon-green); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{ opacity:1;} 50%{ opacity:0.4;} }
+  .hero h1 {
+    font-family:'Syne', sans-serif;
+    font-size: clamp(48px, 8vw, 120px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin-bottom: 32px;
+  }
+  .hero h1 .line { display:block; overflow:hidden; }
+  .hero h1 .line span { display:inline-block; transform: translateY(110%); animation: rise 0.9s cubic-bezier(.2,.8,.2,1) forwards; }
+  .hero h1 .line:nth-child(2) span { animation-delay: 0.15s; }
+  .hero h1 .grad { background: var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  @keyframes rise { to { transform: translateY(0); } }
+
+  .hero-roles { display:flex; flex-wrap:wrap; gap:14px; margin-bottom: 36px; }
+  .role-chip {
+    padding: 10px 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+    font-family:'JetBrains Mono', monospace; font-size: 13px; color: var(--text);
+    transition: all 0.3s ease;
+  }
+  .role-chip:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,240,255,0.15); }
+
+  .hero-desc { font-size: 19px; color: var(--muted); max-width: 720px; line-height: 1.7; margin-bottom: 48px; }
+  .hero-desc strong { color: var(--text); font-weight:500; }
+
+  .hero-actions { display:flex; flex-wrap:wrap; gap: 16px; align-items:center; }
+  .btn-primary {
+    position:relative; padding: 16px 32px; border: none; border-radius: 50px; font-family:'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px;
+    background: var(--grad); color: #000; cursor: none; text-decoration:none;
+    box-shadow: 0 8px 32px rgba(168,85,247,0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(168,85,247,0.55); }
+  .btn-ghost { padding: 16px 32px; border: 1px solid var(--border); border-radius: 50px; color: var(--text); text-decoration:none; font-weight:500; font-size:15px; transition: all 0.3s; display:inline-flex; align-items:center; gap:10px; }
+  .btn-ghost:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+
+  .hero-stats { display:grid; grid-template-columns: repeat(4, 1fr); gap:24px; margin-top: 80px; padding-top: 40px; border-top: 1px solid var(--border); }
+  .stat .num { font-family:'Syne', sans-serif; font-size: 36px; font-weight: 800; background: var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .stat .lbl { font-size: 13px; color: var(--muted); margin-top:4px; letter-spacing:0.4px; }
+  @media (max-width:800px){ .hero-stats{ grid-template-columns: repeat(2,1fr);} }
+
+  /* Section headers */
+  .sec-head { display:flex; align-items:center; gap:18px; margin-bottom: 64px; }
+  .sec-head .ix { font-family:'JetBrains Mono', monospace; color: var(--neon-cyan); font-size: 14px; }
+  .sec-head h2 { font-family:'Syne', sans-serif; font-weight:700; font-size: clamp(32px, 5vw, 56px); letter-spacing:-1px; }
+  .sec-head .line { flex:1; height:1px; background: linear-gradient(90deg, var(--border), transparent); }
+
+  /* ABOUT */
+  .about-grid { display:grid; grid-template-columns: 1.3fr 1fr; gap: 60px; }
+  @media (max-width:900px){ .about-grid{ grid-template-columns: 1fr; } }
+  .about-text p { color: var(--muted); line-height:1.8; font-size:17px; margin-bottom: 20px; }
+  .about-text strong { color: var(--text); font-weight:500; }
+  .about-card {
+    padding: 32px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border);
+    position:relative; overflow:hidden;
+  }
+  .about-card::before { content:''; position:absolute; inset:0; background: radial-gradient(circle at top right, rgba(168,85,247,0.18), transparent 60%); pointer-events:none; }
+  .about-card h4 { font-family:'JetBrains Mono', monospace; font-size:12px; color: var(--neon-cyan); letter-spacing:1px; margin-bottom:8px; text-transform:uppercase; }
+  .about-card .item { padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .about-card .item:last-child { border-bottom: none; }
+  .about-card .item .t { font-weight:600; font-size:15px; margin-bottom:4px; }
+  .about-card .item .s { font-size:13px; color: var(--muted); font-family:'JetBrains Mono', monospace; }
+
+  /* SKILLS */
+  .skills-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  @media (max-width:900px){ .skills-grid{ grid-template-columns: 1fr; } }
+  .skill-card {
+    padding: 28px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border);
+    transition: all 0.4s ease; position: relative; overflow:hidden;
+  }
+  .skill-card:hover { transform: translateY(-4px); border-color: rgba(0,240,255,0.3); box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+  .skill-card::after { content:''; position:absolute; top:0; left:-100%; width:100%; height:2px; background: var(--grad); transition: left 0.6s; }
+  .skill-card:hover::after { left:0; }
+  .skill-card h3 { font-family:'Syne', sans-serif; font-size:20px; font-weight:700; margin-bottom: 18px; display:flex; align-items:center; gap:12px; }
+  .skill-card .icn { width:36px; height:36px; border-radius:10px; display:grid; place-items:center; background: linear-gradient(135deg, rgba(0,240,255,0.15), rgba(168,85,247,0.15)); font-size:18px; }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; }
+  .tag {
+    padding: 6px 12px; border-radius: 20px; background: rgba(255,255,255,0.04);
+    border:1px solid var(--border); font-family:'JetBrains Mono', monospace; font-size:12px; color: var(--text);
+    transition: all 0.25s;
+  }
+  .tag:hover { background: var(--neon-cyan); color:#000; border-color: var(--neon-cyan); }
+
+  /* PROJECTS */
+  .projects-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:28px; }
+  @media (max-width:900px){ .projects-grid { grid-template-columns: 1fr; } }
+  .project-card {
+    position:relative; padding: 36px; border-radius: 22px; background: var(--surface);
+    border: 1px solid var(--border); overflow: hidden; transition: all 0.5s ease;
+    min-height: 320px; display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .project-card::before { content:''; position:absolute; inset:0; background: var(--card-glow, radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(0,240,255,0.12), transparent 50%)); opacity:0; transition: opacity 0.4s; pointer-events:none; }
+  .project-card:hover::before { opacity:1; }
+  .project-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,0.18); }
+  .project-card .num { font-family:'JetBrains Mono', monospace; font-size:12px; color: var(--neon-cyan); margin-bottom: 16px; letter-spacing:1px; }
+  .project-card h3 { font-family:'Syne', sans-serif; font-size:24px; font-weight:700; margin-bottom: 14px; line-height:1.2; }
+  .project-card p { color: var(--muted); font-size:14.5px; line-height:1.7; margin-bottom: 20px; }
+  .project-card .stack { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; }
+  .project-card .stack .tg { padding: 4px 10px; background: rgba(0,240,255,0.08); border:1px solid rgba(0,240,255,0.2); border-radius: 6px; color: var(--neon-cyan); font-family:'JetBrains Mono', monospace; font-size:11px; }
+  .project-card.featured { grid-column: span 2; min-height: 380px; }
+  .project-card.featured h3 { font-size: 32px; }
+  .project-card.featured::after {
+    content:''; position:absolute; top:0; right:0; width:280px; height:280px;
+    background: radial-gradient(circle, var(--accent-color, var(--neon-purple)), transparent 60%);
+    opacity:0.18; filter: blur(40px); pointer-events:none;
+  }
+  @media (max-width:900px){ .project-card.featured{ grid-column: span 1; } }
+
+  /* TIMELINE */
+  .timeline { position:relative; padding-left: 40px; }
+  .timeline::before { content:''; position:absolute; top: 8px; bottom:8px; left: 8px; width:2px; background: linear-gradient(180deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink)); border-radius:2px; }
+  .tl-item { position: relative; padding-bottom: 48px; }
+  .tl-item:last-child { padding-bottom:0; }
+  .tl-item::before { content:''; position: absolute; left: -39px; top: 6px; width: 18px; height:18px; border-radius:50%; background: var(--bg); border: 2px solid var(--neon-cyan); box-shadow: 0 0 0 4px rgba(0,240,255,0.15); }
+  .tl-date { font-family:'JetBrains Mono', monospace; font-size: 12px; color: var(--neon-cyan); margin-bottom: 6px; letter-spacing:1px; }
+  .tl-title { font-family:'Syne', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .tl-org { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+  .tl-desc { color: var(--muted); font-size: 14.5px; line-height: 1.7; max-width: 720px; }
+  .timeline-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width:900px){ .timeline-grid{ grid-template-columns: 1fr; } }
+
+  /* CONTACT */
+  .contact-wrap {
+    margin-top: 40px; padding: 64px; border-radius: 28px;
+    background: linear-gradient(135deg, rgba(0,240,255,0.06), rgba(168,85,247,0.06), rgba(255,43,214,0.06));
+    border: 1px solid var(--border); position:relative; overflow:hidden; text-align:center;
+  }
+  .contact-wrap::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at center, rgba(168,85,247,0.15), transparent 70%); }
+  .contact-wrap > * { position:relative; }
+  .contact-wrap h2 { font-family:'Syne',sans-serif; font-size: clamp(36px, 6vw, 64px); font-weight:800; line-height:1.05; letter-spacing:-1.5px; margin-bottom: 18px; }
+  .contact-wrap h2 .grad { background: var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .contact-wrap p { color: var(--muted); font-size:17px; max-width: 540px; margin: 0 auto 40px; line-height:1.7; }
+  .contact-links { display:flex; flex-wrap:wrap; gap: 14px; justify-content:center; margin-top:32px; }
+  @media (max-width:800px){ .contact-wrap{ padding: 40px 24px; } }
+
+  /* Footer */
+  footer { padding: 40px 48px; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-family:'JetBrains Mono', monospace; font-size:12px; color: var(--muted); }
+  footer a { color: var(--muted); text-decoration:none; transition: color 0.3s; }
+  footer a:hover { color: var(--neon-cyan); }
+
+  /* Reveal animations */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* Marquee */
+  .marquee { overflow:hidden; padding: 24px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); margin: 40px 0 0; background: rgba(255,255,255,0.01); }
+  .marquee-track { display:flex; gap:48px; animation: scroll 30s linear infinite; white-space:nowrap; }
+  .marquee-track span { font-family:'Syne',sans-serif; font-size:28px; font-weight:700; color: var(--muted); }
+  .marquee-track span.hl { background: var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .marquee-track .dot { color: var(--neon-cyan); }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* Selection */
+  ::selection { background: var(--neon-cyan); color:#000; }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--neon-cyan), var(--neon-purple)); border-radius: 8px; }
+</style>
+</head>
+<body>
+
+<div class="bg-fx">
+  <div class="bg-grid"></div>
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+  <div class="glow g3"></div>
+</div>
+<div class="noise"></div>
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+
+<nav class="top" id="topnav">
+  <div class="logo">KAM<span style="color:var(--neon-cyan)">.</span></div>
+  <ul>
+    <li><a href="#about">01 · About</a></li>
+    <li><a href="#skills">02 · Skills</a></li>
+    <li><a href="#projects">03 · Projects</a></li>
+    <li><a href="#experience">04 · Experience</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Let's Talk →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-tag"><span class="dot"></span> Available for AI Engineering &amp; Solution Architect roles</div>
+
+  <h1>
+    <span class="line"><span>KALPANA</span></span>
+    <span class="line"><span class="grad">ABHISEKA MADDI</span></span>
+  </h1>
+
+  <div class="hero-roles">
+    <div class="role-chip">// AI Engineer</div>
+    <div class="role-chip">// Solution Architect</div>
+    <div class="role-chip">// LLM &amp; Agent Systems</div>
+    <div class="role-chip">// Multi-Modal Deep Learning</div>
+  </div>
+
+  <p class="hero-desc">
+    I design <strong>multi-agent systems</strong>, <strong>LLM-integrated automation pipelines</strong>, and <strong>enterprise conversational AI platforms</strong>. From LiDAR perception to multi-modal forensic AI, I architect intelligent systems end-to-end — backed by SDLC governance, explainable AI, and human-in-the-loop design.
+  </p>
+
+  <div class="hero-actions">
+    <a class="btn-primary" href="#projects">Explore My Work</a>
+    <a class="btn-ghost" href="mailto:777abhisek777@gmail.com">✉ Get in touch</a>
+    <a class="btn-ghost" href="https://linkedin.com/in/abhiseka-maddi" target="_blank" rel="noopener">↗ LinkedIn</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat"><div class="num">9+</div><div class="lbl">AI PROJECTS SHIPPED</div></div>
+    <div class="stat"><div class="num">5+</div><div class="lbl">YEARS EXPERIENCE</div></div>
+    <div class="stat"><div class="num">3</div><div class="lbl">DEGREES &amp; CERTS</div></div>
+    <div class="stat"><div class="num">∞</div><div class="lbl">CURIOSITY</div></div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>PYTHON</span><span class="dot">●</span>
+    <span class="hl">LLM AGENTS</span><span class="dot">●</span>
+    <span>LANGCHAIN</span><span class="dot">●</span>
+    <span class="hl">GPT-4 / CLAUDE</span><span class="dot">●</span>
+    <span>FASTAPI</span><span class="dot">●</span>
+    <span class="hl">REACT.JS</span><span class="dot">●</span>
+    <span>TENSORFLOW</span><span class="dot">●</span>
+    <span class="hl">DEEP LEARNING</span><span class="dot">●</span>
+    <span>DOCKER</span><span class="dot">●</span>
+    <span class="hl">SOLUTION ARCHITECTURE</span><span class="dot">●</span>
+    <span>RAG PIPELINES</span><span class="dot">●</span>
+    <span class="hl">COMPUTER VISION</span><span class="dot">●</span>
+    <!-- duplicate for seamless loop -->
+    <span>PYTHON</span><span class="dot">●</span>
+    <span class="hl">LLM AGENTS</span><span class="dot">●</span>
+    <span>LANGCHAIN</span><span class="dot">●</span>
+    <span class="hl">GPT-4 / CLAUDE</span><span class="dot">●</span>
+    <span>FASTAPI</span><span class="dot">●</span>
+    <span class="hl">REACT.JS</span><span class="dot">●</span>
+    <span>TENSORFLOW</span><span class="dot">●</span>
+    <span class="hl">DEEP LEARNING</span><span class="dot">●</span>
+    <span>DOCKER</span><span class="dot">●</span>
+    <span class="hl">SOLUTION ARCHITECTURE</span><span class="dot">●</span>
+    <span>RAG PIPELINES</span><span class="dot">●</span>
+    <span class="hl">COMPUTER VISION</span><span class="dot">●</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-head reveal">
+    <div class="ix">01</div>
+    <h2>About</h2>
+    <div class="line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I'm an <strong>AI Engineer &amp; Solution Architect</strong> based in Berlin, currently pursuing an <strong>M.Sc. in Artificial Intelligence</strong> at IU International University. My work sits at the intersection of <strong>multi-agent LLM systems</strong>, <strong>multi-modal deep learning</strong>, and <strong>enterprise AI governance</strong>.
+      </p>
+      <p>
+        I've architected production-grade systems from real LiDAR perception pipelines on 718 raw frames, to a German criminal-court forensic AI fusing BERT, MobileNetV2 and Grad-CAM explainability with a mandatory human-in-the-loop. I care equally about model quality, system design, and the audit trail behind every prediction.
+      </p>
+      <p>
+        I move fluently between <strong>research</strong>, <strong>full-stack delivery</strong>, and <strong>solution architecture</strong> — owning everything from requirements and SDLC governance to FastAPI backends, React frontends, Docker deployments, and CI/CD.
+      </p>
+    </div>
+    <div class="about-card reveal">
+      <h4>// QUICK FACTS</h4>
+      <div class="item"><div class="t">📍 Based in</div><div class="s">Berlin, Germany</div></div>
+      <div class="item"><div class="t">🎓 Currently studying</div><div class="s">M.Sc. AI · IU International</div></div>
+      <div class="item"><div class="t">💼 Open to</div><div class="s">AI Engineer · Solution Architect · LLM roles</div></div>
+      <div class="item"><div class="t">🗣 Languages</div><div class="s">English C1+ · German A1 (improving)</div></div>
+      <div class="item"><div class="t">⚡ Focus areas</div><div class="s">Agent systems · RAG · Explainable AI</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-head reveal">
+    <div class="ix">02</div>
+    <h2>Skills &amp; Stack</h2>
+    <div class="line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <h3><span class="icn">🤖</span> AI Agents &amp; LLM Integration</h3>
+      <div class="tags">
+        <span class="tag">Multi-Agent Systems</span>
+        <span class="tag">Claude Code</span>
+        <span class="tag">GPT-4</span>
+        <span class="tag">Prompt Engineering</span>
+        <span class="tag">LangChain</span>
+        <span class="tag">RAG Pipelines</span>
+        <span class="tag">LLM Automation</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <h3><span class="icn">🧠</span> Multi-Modal AI</h3>
+      <div class="tags">
+        <span class="tag">German BERT</span>
+        <span class="tag">Transformers</span>
+        <span class="tag">MobileNetV2</span>
+        <span class="tag">VGG-19</span>
+        <span class="tag">LiDAR Sensor Fusion</span>
+        <span class="tag">DBSCAN</span>
+        <span class="tag">Kalman Filter</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <h3><span class="icn">🏗️</span> Solution Architecture &amp; Governance</h3>
+      <div class="tags">
+        <span class="tag">Enterprise AI Design</span>
+        <span class="tag">SDLC</span>
+        <span class="tag">DevOps / CI-CD</span>
+        <span class="tag">Automation Workflows</span>
+        <span class="tag">Explainable AI</span>
+        <span class="tag">Grad-CAM</span>
+        <span class="tag">Audit Trails</span>
+        <span class="tag">Human-in-the-Loop</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <h3><span class="icn">💻</span> Programming &amp; Frameworks</h3>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">React.js</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Docker</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">TensorFlow</span>
+        <span class="tag">scikit-learn</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <h3><span class="icn">🔌</span> Integration &amp; Tools</h3>
+      <div class="tags">
+        <span class="tag">Power BI</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">ML Pipelines</span>
+        <span class="tag">Jira REST API</span>
+        <span class="tag">open3d</span>
+        <span class="tag">filterpy</span>
+        <span class="tag">TailwindCSS</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <h3><span class="icn">📜</span> Certifications</h3>
+      <div class="tags">
+        <span class="tag">IBM · Deep Learning &amp; ML (2021)</span>
+        <span class="tag">Advanced Data Science · Udemy (2022)</span>
+        <span class="tag">Apache Spark · GITAM (2020)</span>
+        <span class="tag">Google Cloud Workshop · GITAM (2019)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-head reveal">
+    <div class="ix">03</div>
+    <h2>Featured Projects</h2>
+    <div class="line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <article class="project-card featured reveal" style="--accent-color: var(--neon-purple);">
+      <div>
+        <div class="num">// 01 · FORENSIC AI</div>
+        <h3>Theft Investigation AI — StPO Compliant</h3>
+        <p>A multi-modal AI decision-support system for German criminal courts, fusing <strong>German BERT</strong>, <strong>MobileNetV2</strong> and metadata via a <strong>Fusion MLP</strong>. Includes Grad-CAM explainability, full audit trail, and mandatory human-in-the-loop. Full-stack delivery with FastAPI + SQLAlchemy backend, React 18 + TailwindCSS frontend, Docker deployment — case management, CCTV vs. eyewitness comparison, and a Legal Assistant for StPO Q&amp;A.</p>
+      </div>
+      <div class="stack">
+        <span class="tg">German BERT</span><span class="tg">MobileNetV2</span><span class="tg">Fusion MLP</span><span class="tg">Grad-CAM</span><span class="tg">FastAPI</span><span class="tg">React 18</span><span class="tg">TailwindCSS</span><span class="tg">Docker</span><span class="tg">SQLAlchemy</span>
+      </div>
+    </article>
+
+    <article class="project-card reveal" style="--accent-color: var(--neon-cyan);">
+      <div>
+        <div class="num">// 02 · AUTONOMOUS DRIVING</div>
+        <h3>LiDAR Perception Pipeline</h3>
+        <p>End-to-end autonomous-driving perception pipeline on real <strong>Blickfeld Cube 1</strong> LiDAR data (718 frames). RANSAC ground removal, DBSCAN clustering, Kalman Filter + Hungarian-algorithm tracking, 1920×1080 visualisation. Modular Python pipeline from raw CSV ingestion to frame-to-frame object tracking.</p>
+      </div>
+      <div class="stack">
+        <span class="tg">Python</span><span class="tg">numpy</span><span class="tg">scikit-learn</span><span class="tg">filterpy</span><span class="tg">open3d</span><span class="tg">RANSAC</span><span class="tg">DBSCAN</span><span class="tg">Kalman</span>
+      </div>
+    </article>
+
+    <article class="project-card reveal" style="--accent-color: var(--neon-pink);">
+      <div>
+        <div class="num">// 03 · NLP AGENT</div>
+        <h3>Hotel Booking Conversational Agent</h3>
+        <p>End-to-end NLP conversational agent with intent recognition, entity extraction, multi-turn dialogue, context management, and fallback orchestration for fully automated hotel booking workflows.</p>
+      </div>
+      <div class="stack">
+        <span class="tg">NLP</span><span class="tg">Intent Recognition</span><span class="tg">Dialogue Management</span><span class="tg">Python</span>
+      </div>
+    </article>
+
+    <article class="project-card reveal" style="--accent-color: var(--neon-green);">
+      <div>
+        <div class="num">// 04 · DEEP LEARNING</div>
+        <h3>Wildfire Prediction Pipeline</h3>
+        <p>TensorFlow deep-learning pipeline on geospatial satellite imagery for wildfire-risk prediction. Built with structured SDLC from data ingestion through model deployment.</p>
+      </div>
+      <div class="stack">
+        <span class="tg">TensorFlow</span><span class="tg">Geospatial</span><span class="tg">Satellite Imagery</span><span class="tg">SDLC</span>
+      </div>
+    </article>
+
+    <article class="project-card reveal" style="--accent-color: var(--neon-cyan);">
+      <div>
+        <div class="num">// 05 · AUTOMATION</div>
+        <h3>Algorithmic Trading System</h3>
+        <p>Automated Python trading system using the <strong>Shoonya API</strong>, with real-time signal orchestration, risk guardrails, and alert management — enterprise-grade automation governance.</p>
+      </div>
+      <div class="stack">
+        <span class="tg">Python</span><span class="tg">Shoonya API</span><span class="tg">Real-Time Signals</span><span class="tg">Risk Guardrails</span>
+      </div>
+    </article>
+
+    <article class="project-card reveal" style="--accent-color: var(--neon-purple);">
+      <div>
+        <div class="num">// 06 · LLM PIPELINE</div>
+        <h3>Job Application Automation</h3>
+        <p>Multi-platform AI pipeline that autonomously scrapes LinkedIn, Stepstone, and Indeed, parses JDs with NLP, and scores roles against candidate skills. Integrates <strong>Claude</strong> + <strong>GPT-4</strong> to auto-generate tailored resumes &amp; cover letters per match. Deployed as a daily scheduled pipeline with structured reporting.</p>
+      </div>
+      <div class="stack">
+        <span class="tg">Claude API</span><span class="tg">GPT-4</span><span class="tg">NLP</span><span class="tg">Web Scraping</span><span class="tg">Scheduled Pipeline</span>
+      </div>
+    </article>
+
+    <article class="project-card reveal" style="--accent-color: var(--neon-pink);">
+      <div>
+        <div class="num">// 07 · GENERATIVE AI</div>
+        <h3>Neural Style Transfer (VGG-19)</h3>
+        <p>Neural style-transfer model using <strong>VGG-19</strong> deep feature extraction — applied generative AI showcasing modern deep-learning architecture expertise.</p>
+      </div>
+      <div class="stack">
+        <span class="tg">VGG-19</span><span class="tg">Generative AI</span><span class="tg">Style Transfer</span><span class="tg">TensorFlow</span>
+      </div>
+    </article>
+
+    <article class="project-card reveal" style="--accent-color: var(--neon-green);">
+      <div>
+        <div class="num">// 08 · ENTERPRISE CRM</div>
+        <h3>CRM with AI Conversational Agent</h3>
+        <p>Led solution architecture of an enterprise CRM with an embedded Python-based NLP chatbot. Defined agent interaction models, dialogue guardrails, and escalation rules; built frontend with seamless human–AI handoff UX across the full SDLC.</p>
+      </div>
+      <div class="stack">
+        <span class="tg">Python</span><span class="tg">NLP Chatbot</span><span class="tg">JavaScript</span><span class="tg">Bootstrap</span><span class="tg">SDLC</span>
+      </div>
+    </article>
+
+    <article class="project-card reveal" style="--accent-color: var(--neon-cyan);">
+      <div>
+        <div class="num">// 09 · TEAM LEAD</div>
+        <h3>Food Delivery Platform</h3>
+        <p>Led a development team to design and deliver a full-stack food delivery platform — task delegation, sprint planning, and architecture decisions across the full SDLC. Built React frontend with real-time order tracking, auth, and responsive UI; shipped on time within scope.</p>
+      </div>
+      <div class="stack">
+        <span class="tg">React.js</span><span class="tg">Sprint Planning</span><span class="tg">Real-Time Tracking</span><span class="tg">Team Lead</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE & EDUCATION -->
+<section id="experience">
+  <div class="sec-head reveal">
+    <div class="ix">04</div>
+    <h2>Experience &amp; Education</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="timeline-grid">
+    <div class="reveal">
+      <h3 style="font-family:'Syne',sans-serif; font-size:22px; margin-bottom:32px; color:var(--neon-cyan);">// Experience</h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">2021 — PRESENT</div>
+          <div class="tl-title">Freelance AI Engineer &amp; Solution Architect</div>
+          <div class="tl-org">Independent / Remote</div>
+          <div class="tl-desc">Designing and delivering end-to-end AI systems across forensic AI, autonomous driving, NLP agents, generative AI, and LLM automation. Full ownership of architecture, ML modeling, full-stack delivery, and deployment.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">JUL 2021 — MAY 2023</div>
+          <div class="tl-title">AI Engineer &amp; Full-Stack Developer</div>
+          <div class="tl-org">Panamapro Pvt Ltd · Visakhapatnam, India</div>
+          <div class="tl-desc">Led solution architecture for an enterprise CRM with embedded NLP chatbot. Team-lead on a full-stack food delivery platform — sprint planning, technical decisions, and on-time delivery.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <h3 style="font-family:'Syne',sans-serif; font-size:22px; margin-bottom:32px; color:var(--neon-pink);">// Education</h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">OCT 2024 — PRESENT</div>
+          <div class="tl-title">M.Sc. Artificial Intelligence</div>
+          <div class="tl-org">IU International University of Applied Sciences · Berlin</div>
+          <div class="tl-desc">Advanced AI, multi-modal deep learning, agent systems, and AI governance.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">JUN 2020 — JUL 2021</div>
+          <div class="tl-title">PGP — AI Engineer</div>
+          <div class="tl-org">Simplilearn Solutions · Bangalore, India</div>
+          <div class="tl-desc">Professional graduate program covering ML, deep learning, NLP, and applied AI engineering.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">JUN 2017 — APR 2020</div>
+          <div class="tl-title">Bachelor of Computer Applications (BCA)</div>
+          <div class="tl-org">GITAM Deemed University · Visakhapatnam, India</div>
+          <div class="tl-desc">Foundation in computer science, software engineering, and applied programming.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap reveal">
+    <h2>Let's build something <span class="grad">intelligent</span> together.</h2>
+    <p>Looking for an AI Engineer or Solution Architect who can ship multi-agent systems, ML pipelines, and full-stack AI products? I'd love to talk.</p>
+    <div class="contact-links">
+      <a class="btn-primary" href="mailto:777abhisek777@gmail.com">✉ 777abhisek777@gmail.com</a>
+      <a class="btn-ghost" href="tel:+4917670797622">📞 +49 176 7079 7622</a>
+      <a class="btn-ghost" href="https://linkedin.com/in/abhiseka-maddi" target="_blank" rel="noopener">↗ LinkedIn</a>
+      <a class="btn-ghost" href="https://github.com/abhisek777" target="_blank" rel="noopener">↗ GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 KALPANA ABHISEKA MADDI · BERLIN</div>
+  <div>Built with ⚡ — single-file HTML, no frameworks.</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.querySelector('.cursor');
+  const ring = document.querySelector('.cursor-ring');
+  let mx=0,my=0, rx=0, ry=0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx-6}px, ${my-6}px)`;
+  });
+  function animateRing(){
+    rx += (mx - rx) * 0.15;
+    ry += (my - ry) * 0.15;
+    ring.style.transform = `translate(${rx-20}px, ${ry-20}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a, button, .project-card, .skill-card, .role-chip, .tag').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.classList.add('active'); ring.classList.add('active'); });
+    el.addEventListener('mouseleave', () => { cursor.classList.remove('active'); ring.classList.remove('active'); });
+  });
+
+  // Sticky nav
+  const nav = document.getElementById('topnav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Project card mouse-follow glow
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+
+  // Smooth anchor scrolling (extra safety)
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const el = document.querySelector(id);
+        if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+      }
+    });
+  });
+</script>
+</body>
+</html>
